@@ -1,0 +1,46 @@
+.card {
+  height: 280px;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.user__img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 10px;
+}
+
+.post__img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.interaction {
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+  position: relative;
+}
+
+.card__icon {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.card-info__icon {
+  position: absolute;
+  right: 0;
+  width: 12px;
+  height: 12px;
+}
