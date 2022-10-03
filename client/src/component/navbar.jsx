@@ -15,6 +15,14 @@ export const Navbar = ({ socket }) => {
     });
   }, [socket]);
 
+  setInterval(() => {
+    socket.on("getText", (data) => {
+      setNotifications((prev) => [...prev, data]);
+    });
+
+    console.log(notifications);
+  }, 10000);
+
   console.log(notifications);
 
   const displayNotification = ({ senderName, text }) => {

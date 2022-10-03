@@ -29,6 +29,12 @@ io.on("connection", (socket) => {
   console.log("someone has connected");
 
   io.emit("firstEvent", "Hello this is test!");
+  // io.emit("getText", {
+  //   // senderName,
+  //   // receiverName,
+  //   text: "another one",
+  //   randomText: Math.floor(Math.random() * 20),
+  // });
 
   // take event from client
   // uses socket.on
@@ -46,12 +52,21 @@ io.on("connection", (socket) => {
     });
   });
 
+  // let random = Math.floor(Math.random() * 20);
+
   socket.on("sendText", ({ senderName, receiverName, text }) => {
     const receiver = getUser(receiverName);
     io.to(receiver?.socketId).emit("getText", {
       senderName,
       receiverName,
       text,
+    });
+
+    io.emit("getText", {
+      senderName,
+      receiverName,
+      text,
+      randomText: Math.floor(Math.random() * 20),
     });
   });
 

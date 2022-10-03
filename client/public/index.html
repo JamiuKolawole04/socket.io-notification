@@ -40,4 +40,49 @@
       To create a production bundle, use `npm run build` or `yarn build`.
     -->
   </body>
+
+  <script>
+    let chars = ["A", "B", "B", "C", "C", "D", "D"];
+    let uniqueChars = [...new Set(chars)];
+    console.log(uniqueChars);
+
+    let chars2 = [
+      {
+        a: 1,
+        b: 2,
+      },
+      {
+        a: 1,
+        b: 3,
+      },
+      {
+        a: 1,
+        b: 2,
+      },
+
+      {
+        a: 1,
+        b: 2,
+      },
+    ];
+
+    const removeDuplicates = (originalArray, prop) => {
+      let newArr = [];
+      let lookupObj = {};
+
+      for (let i in originalArray) {
+        lookupObj[originalArray[i][prop]] = originalArray[i];
+      }
+
+      for (i in lookupObj) {
+        newArr.push(lookupObj[i]);
+      }
+
+      return newArr;
+    };
+
+    let result = removeDuplicates(chars2, "b");
+
+    console.log(result);
+  </script>
 </html>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import heart from "../asset/img/heart.svg";
 import share from "../asset/img/share.svg";
@@ -16,6 +16,20 @@ export const Card = ({
 }) => {
   const [liked, setLiked] = useState(false);
 
+  // useEffect(() => {
+  //   const handleNotification = (type) => {
+  //     type === 1 && setLiked(true);
+  //     socket.emit("sendText", {
+  //       senderName: user, // created from login
+  //       receiverName: username, // original profile
+  //       text: "hello this is chat message",
+  //       type,
+  //     });
+  //   };
+
+  //   handleNotification();
+  // }, [socket, user, username]);
+
   const handleNotification = (type) => {
     type === 1 && setLiked(true);
     socket.emit("sendText", {
@@ -25,6 +39,15 @@ export const Card = ({
       type,
     });
   };
+
+  // setInterval(() => {
+  //   socket.emit("sendText", {
+  //     // senderName: "user", // created from login
+  //     // receiverName: "username", // original profile
+  //     // text: "hello this is chat message",
+  //   });
+  // }, 10000);
+
   return (
     <div className="card">
       <div className="info">
