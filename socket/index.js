@@ -62,6 +62,14 @@ io.on("connection", (socket) => {
       text,
     });
 
+    // emit to a single user
+    // io.to(receiver?.socketId).emit("getText", {
+    //   senderName,
+    //   receiverName,
+    //   text,
+    //   randomText: Math.floor(Math.random() * 20),
+    // });
+
     io.emit("getText", {
       senderName,
       receiverName,

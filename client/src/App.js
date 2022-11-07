@@ -11,13 +11,14 @@ const App = () => {
   const [socket, setSocket] = useState(null);
 
   useEffect(() => {
-    setSocket(io("https://fastrack-app.herokuapp.com"));
-    // const socket = io("http://localhost:5000");
-    // console.log(
-    //   socket.on("firstEvent", (msg) => {
-    //     console.log(msg);
-    //   })
-    // );
+    // setSocket(io("https://fastrack-app.herokuapp.com"));
+    setSocket(io("http://localhost:5000"));
+    const socket = io("http://localhost:5000");
+    console.log(
+      socket.on("firstEvent", (msg) => {
+        console.log(msg);
+      })
+    );
   }, []);
 
   useEffect(() => {
