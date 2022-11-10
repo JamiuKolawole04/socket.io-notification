@@ -38,6 +38,10 @@ export const Card = ({
       text: "hello this is chat message",
       type,
     });
+    socket.emit("driverLastLocation", {
+      latitude: 1.246786,
+      longitude: 9.65432,
+    });
   };
 
   // setInterval(() => {
