@@ -38,6 +38,17 @@ export const Card = ({
       text: "hello this is chat message",
       type,
     });
+    socket.emit("sendNotification", {
+      senderName: user, // created from login
+      receiverName: username, // original profile
+      text: "hello this is chat message",
+      type,
+    });
+
+    socket.emit("clearNotification", {
+      senderName: null,
+      receiverName: null,
+    });
     socket.emit("driverLastLocation", {
       latitude: 1.246786,
       longitude: 9.65432,
