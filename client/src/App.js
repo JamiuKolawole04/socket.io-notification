@@ -8,6 +8,7 @@ import { posts } from "./asset/data";
 const App = () => {
   const [user, setUser] = useState("");
   const [userName, setUserName] = useState("");
+  const [email, setEmail] = useState("");
   const [socket, setSocket] = useState(null);
 
   useEffect(() => {
@@ -23,7 +24,8 @@ const App = () => {
 
   useEffect(() => {
     socket?.emit("newUser", user);
-  }, [socket, user]);
+    socket?.emit("newChatMessageUser", email, 1234567890);
+  }, [socket, user, email]);
 
   return (
     <div className="container">
@@ -52,6 +54,12 @@ const App = () => {
             placeholder="username"
             value={userName}
             onChange={({ target }) => setUserName(target.value)}
+          />
+          <input
+            type="email"
+            placeholder="email"
+            value={email}
+            onChange={({ target }) => setEmail(target.value)}
           />
           <button onClick={() => setUser(userName)}>Login</button>
         </div>
