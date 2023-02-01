@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 import heart from "../asset/img/heart.svg";
 import share from "../asset/img/share.svg";
@@ -52,6 +52,12 @@ export const Card = ({
     socket.emit("driverLastLocation", {
       latitude: 1.246786,
       longitude: 9.65432,
+    });
+
+    socket.emit("sendChatMessage", {
+      senderId: 1.246786,
+      receiverEmail: "user@gmail.com",
+      userMessage: "another message sent now now",
     });
   };
 

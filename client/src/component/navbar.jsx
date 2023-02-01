@@ -21,6 +21,10 @@ export const Navbar = ({ socket }) => {
     socket.on("clearNotification", (data) => {
       console.log(data);
     });
+
+    socket.on("getChatMessage", (data) => {
+      console.log(data);
+    });
   }, [socket]);
 
   // setInterval(() => {
