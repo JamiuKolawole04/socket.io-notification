@@ -40,7 +40,7 @@ export const Card = ({
     });
     socket.emit("sendNotification", {
       senderName: user, // created from login
-      receiverName: username, // original profile
+      receiverName: username, // original profiles
       text: "hello this is chat message",
       type,
     });
