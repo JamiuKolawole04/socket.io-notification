@@ -60,7 +60,7 @@ export const Card = ({
       userMessage: "another message sent now now",
     });
 
-    socket.emit("sendMessage", { message: "ok", sender: user });
+    socket.emit("sendMessage", { sender: user });
   };
 
   // setInterval(() => {
