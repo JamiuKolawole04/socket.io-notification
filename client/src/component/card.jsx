@@ -59,6 +59,8 @@ export const Card = ({
       receiverEmail: "user@gmail.com",
       userMessage: "another message sent now now",
     });
+
+    socket.emit("sendMessage", { message: "ok", sender: user });
   };
 
   // setInterval(() => {

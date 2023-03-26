@@ -18,14 +18,14 @@ export const Navbar = ({ socket }) => {
       console.log(data);
     });
 
-    socket.on("clearNotification", (data) => {
-      console.log(data);
-    });
+    // socket.on("clearNotification", (data) => {});
 
     socket.on("getChatMessage", (data) => {
       console.log(data);
     });
   }, [socket]);
+
+  socket.on("getMessage", (data) => {});
 
   // setInterval(() => {
   //   socket.on("getText", (data) => {
